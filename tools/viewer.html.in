@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Continuous Experience Design</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#192825;font:16px/1.55 system-ui}main{max-width:980px;margin:auto;padding:5vw 5vw 8vw}h1,h2{font:normal clamp(32px,5vw,60px)/1.05 Georgia;letter-spacing:-.03em;margin:.45em 0}h2{font-size:32px}small,label{font:bold 12px/1.6 system-ui;letter-spacing:.09em;text-transform:uppercase}select,button{font:inherit;min-height:46px;border:1px solid #758883;border-radius:6px;padding:9px 14px;background:transparent;color:inherit;cursor:pointer}select{display:block;width:100%;margin:8px 0 22px}section{border-top:1px solid #98a8a2;margin-top:28px;padding-top:22px}article{background:#123932;color:#fff;padding:clamp(18px,4vw,38px);border-radius:12px}article small{color:#b0e3be}button{margin:5px 6px 5px 0}button:hover,button[aria-pressed=true]{background:#c6f79f;color:#173028}article button:first-child{background:#c6f79f;color:#173028}button:focus-visible,select:focus-visible{outline:3px solid #eb733e;outline-offset:3px}#path{overflow-wrap:anywhere;font-size:14px}#results{padding:18px;background:#e3ebde;border-radius:8px;margin-top:14px}p{max-width:68ch}strong{font-weight:650}
+</style>
+<main><small>CED &nbsp; / &nbsp; 0.2 &nbsp; · &nbsp; __COUNTS__</small><h1>Continuous Experience Design</h1><p>Follow an action, try a different route, or reset. This is a local simulation.</p>
+<section><label for="pick">Choose a flow</label><select id="pick"></select><article><small id="group"></small><div aria-live="polite"><h2 id="state" tabindex="-1"></h2><p id="path"></p></div><div id="choices"></div></article>
+<p id="rule"></p><p id="keep"></p><button id="reset">Reset flow</button></section>
+<section><small>Dependency example &nbsp; / &nbsp; Booking</small><h2>What still needs an answer?</h2><p>Each scenario starts from a booking awaiting approval. Change one fact to see what stays valid.</p><div id="scenarios"></div><div id="results" aria-live="polite"></div></section></main>
+<script>
+__ENGINE__
+const graphs=__GRAPHS__.graphs,spec=__SPEC__,el=id=>document.getElementById(id);
+let graph,historyIds;
+function button(parent,name,fn){const b=document.createElement('button');b.textContent=name;b.onclick=fn;el(parent).append(b);return b}
+graphs.forEach(g=>el('pick').add(new Option(g.id+'   '+g.title,g.id)));
+function reset(){graph=graphs.find(g=>g.id===el('pick').value);historyIds=[graph.entry];render()}
+function render(){
+ const current=historyIds.at(-1),node=id=>graph.nodes.find(n=>n.id===id);
+ el('group').textContent=graph.group+' / '+graph.example;
+ el('state').textContent=node(current).label;
+ el('path').textContent=historyIds.slice(-6).map(i=>node(i).label).join(' → ');
+ el('choices').replaceChildren();
+ for(const edge of graph.edges.filter(e=>e.from===current))button('choices',edge.requires?'Simulate proof · '+edge.requires:edge.event,()=>{
+   const demo={flow:graph.id,state:current,kind:edge.requires,verified:true};
+   historyIds.push(step(graph,current,edge.event,demo));render();el('state').focus()});
+ if(node(current).terminal)el('choices').textContent='Evidence required · '+graph.proof[graph.nodes.filter(n=>n.terminal).findIndex(n=>n.id===current)];
+ el('rule').textContent=graph.rule;el('keep').textContent='Preserve · '+graph.preserve.join(', ');
+}
+el('pick').onchange=reset;el('reset').onclick=reset;reset();
+const facts={},scope='sample';
+for(const k of order(spec))if(!['approval','receipt'].includes(k))facts[k]={verified:true,value:k,revision:k,scope,basedOn:Object.fromEntries(spec[k].needs.map(d=>[d,d]))};
+for(const [key,label] of Object.entries({same:'Ready to review',duration:'Change duration',contact:'Change contact',hold:'Hold expired',service:'Change service'})){
+const b=button('scenarios',label,()=>{
+ for(const other of el('scenarios').children)other.setAttribute('aria-pressed',String(other===b));
+ const data=key==='same'?facts:key==='hold'?{...facts,hold:{...facts.hold,expiresAt:1}}:invalidate(spec,facts,key);
+ const result=plan(spec,data,scope);el('results').replaceChildren();
+ for(const str of ['Next · '+result.next,'Reuse · '+result.reuse.join(', '),'Still needed · '+result.missing.join(', ')]){
+ const p=document.createElement('p');p.textContent=str;el('results').append(p)
+ }
+});if(key==='same')b.click();
+}
+</script></html>

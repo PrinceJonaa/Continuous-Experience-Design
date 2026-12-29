@@ -1,0 +1,11 @@
+{
+  "service": {"needs":[],"ask":"Which service?"},
+  "duration":{"needs":["service"],"ask":"How long?"},
+  "timezone":{"needs":[],"ask":"Which time zone?"},
+  "slot":{"needs":["service","duration","timezone"],"ask":"Choose a free time."},
+  "hold":{"needs":["slot"],"ask":"Verify a live slot hold with the scheduler."},
+  "contact":{"needs":[],"ask":"Where should the confirmation go?"},
+  "quote":{"needs":["service","duration","slot"],"ask":"Request current terms and total."},
+  "approval":{"needs":["quote","hold","contact"],"ask":"Review terms and explicitly confirm."},
+  "receipt":{"needs":["approval"],"ask":"Verify the outcome using the original operation ID."}
+}

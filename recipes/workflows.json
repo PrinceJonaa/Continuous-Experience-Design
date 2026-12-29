@@ -1,0 +1,8 @@
+[
+  {"id":"booking","title":"Intervised booking","stages":["01","07","09"]},
+  {"id":"take","title":"RhythmCut take replacement","stages":["04","15","21","14"]},
+  {"id":"director","title":"AI Director review","stages":["19","20","23"]},
+  {"id":"store","title":"Artist store","stages":["02","22","03","12"]},
+  {"id":"admin","title":"Admin batch review","stages":["02","17"]},
+  {"id":"delivery","title":"Creative approval and delivery","stages":["13","23","24"]}
+]

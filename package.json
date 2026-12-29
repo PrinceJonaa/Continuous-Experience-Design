@@ -1,0 +1,16 @@
+{
+  "name": "continuous-experience-design",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {"node": ">=20"},
+  "exports": {".":"./src/index.mjs","./graphs.json":"./flows/graphs.json","./booking.json":"./flows/booking.json"},
+  "scripts": {
+    "ced": "node tools/ced.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node tests/base.mjs && node tests/compose.mjs",
+    "check": "npm test && node tools/build.mjs --check",
+    "demo": "node examples/booking.mjs"
+  }
+}
