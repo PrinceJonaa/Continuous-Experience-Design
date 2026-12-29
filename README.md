@@ -2,9 +2,15 @@
 
 **Design the path from intent to evidence before choosing the interface.**
 
-CED v0.2 is a small JavaScript toolkit for composing task flows and deciding which questions can safely be skipped. One booking flow can drive a calendar, a chat or a staff console. The interface owns the presentation. Your application owns identity, consent and real-world operations.
+CED v0.3 is a small JavaScript toolkit for composing task flows and deciding which questions can safely be skipped. One booking flow can drive a calendar, a chat or a staff console. The interface owns the presentation. Your application owns identity, consent and real-world operations.
 
 [Explore 24 flows and 6 recipes](docs/graphs.md) · [Design principles](docs/principles.md) · [Implementation guide](docs/implementation.md) · [Research index](docs/sources.md)
+
+## New in 0.3
+
+[Build a continuous experience](docs/continuity.md) with three layouts, a text adapter and interruptible motion. Switch layouts on the same task, change goals without losing reusable facts, and keep the result pending until matching evidence arrives.
+
+Try **Hold expired** in the explorer. Switch from **Reserve a session** to **See the price**. The scheduler check drops away. Switch back and the expired hold matters again. For a creative workflow, run `node examples/review.mjs` to see which work survives a new brief.
 
 ## Try it
 
@@ -64,7 +70,7 @@ For a browser bundle, import the pure [engine](src/index.mjs) and supply the gra
 
 Each stage gets separate state IDs. A stage with one terminal connects to the next through an explicit event. A multi-outcome stage such as 16 may finish a recipe. To use it earlier, define a narrower graph with one chosen outcome. The composer never guesses whether deletion and detachment are equivalent.
 
-For a transition with a requires field, pass a fourth argument to step containing flow, state, kind and verified. Match the current graph ID, current state and required proof label. The engine checks this shape. The host must independently validate provenance, user, scope, expiry and operation ID. A client flag cannot authorize an action. The final outcome is an expected proof label, not a receipt.
+For a transition with a requires field, pass a fourth argument to step containing flow, state, kind and verified. Match the current graph ID, current state and required proof label. The engine checks this shape. The host must independently validate provenance, user, scope, expiry and operation ID. A client flag cannot authorize an action. The low-level outcome function returns an expected proof label. Use createExperience to track verified results.
 
 ### Decide what to ask next
 

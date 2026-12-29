@@ -1,0 +1,9 @@
+{
+  "source":{"needs":[],"ask":"Choose the source revision."},
+  "analysis":{"needs":["source"],"owner":"service","ask":"Inspect the selected source."},
+  "brief":{"needs":[],"ask":"What should the edit emphasize?"},
+  "candidate":{"needs":["analysis","brief"],"owner":"service","ask":"Prepare a proposed edit."},
+  "preview":{"needs":["candidate"],"owner":"service","ask":"Render the proposed changes against the original."},
+  "decision":{"needs":["preview"],"owner":"reviewer","ask":"Accept this exact preview or request changes."},
+  "output":{"needs":["decision"],"owner":"service","ask":"Verify the delivered file opens and matches the accepted edit."}
+}

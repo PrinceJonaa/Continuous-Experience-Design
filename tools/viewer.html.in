@@ -1,41 +1,101 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Continuous Experience Design</title>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow explorer · Continuous Experience Design</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#192825;font:16px/1.55 system-ui}main{max-width:980px;margin:auto;padding:5vw 5vw 8vw}h1,h2{font:normal clamp(32px,5vw,60px)/1.05 Georgia;letter-spacing:-.03em;margin:.45em 0}h2{font-size:32px}small,label{font:bold 12px/1.6 system-ui;letter-spacing:.09em;text-transform:uppercase}select,button{font:inherit;min-height:46px;border:1px solid #758883;border-radius:6px;padding:9px 14px;background:transparent;color:inherit;cursor:pointer}select{display:block;width:100%;margin:8px 0 22px}section{border-top:1px solid #98a8a2;margin-top:28px;padding-top:22px}article{background:#123932;color:#fff;padding:clamp(18px,4vw,38px);border-radius:12px}article small{color:#b0e3be}button{margin:5px 6px 5px 0}button:hover,button[aria-pressed=true]{background:#c6f79f;color:#173028}article button:first-child{background:#c6f79f;color:#173028}button:focus-visible,select:focus-visible{outline:3px solid #eb733e;outline-offset:3px}#path{overflow-wrap:anywhere;font-size:14px}#results{padding:18px;background:#e3ebde;border-radius:8px;margin-top:14px}p{max-width:68ch}strong{font-weight:650}
+__CSS__
+*{box-sizing:border-box}
+body{margin:0 auto;padding:1rem 5vw 4rem;max-width:68rem;background:#f6f5ef;color:#1a2420;font:1rem/1.5 system-ui,sans-serif}
+header,.row{display:flex;align-items:center;flex-wrap:wrap;gap:.85rem}
+header{justify-content:space-between;border-bottom:1px solid #bac1bb;padding:.8rem 0;font:600 .8rem monospace}
+h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.06em;margin:.45em 0 .2em}
+h2{letter-spacing:-.04em}
+label{font-size:.84rem;font-weight:650;flex:1 1 12rem;min-width:0}
+select,button{font:inherit;background:white;color:inherit;border:1px solid #bbc0bc;border-radius:.6rem;padding:.65rem;min-height:44px;cursor:pointer}
+select{display:block;margin-top:.3rem;width:100%}
+.row{align-items:end}
+button:hover{filter:brightness(.94)}
+:focus-visible{outline:3px solid #d97925;outline-offset:3px}
+#panel{padding:clamp(1rem,4vw,2.4rem);background:#142c25;color:white;border-radius:1rem;--ced-action:#bcf48e;--ced-on-action:#142c25}
+#panel small{color:#bcf48e}
+#panel details{border-color:#62766c}
+#path,#group,footer{font: .85rem/1.5 monospace;color:#42554d}
+article{margin-top:2rem;padding-top:1rem;border-top:1px solid #bac1bb}
+#results{background:#e4ecdd;border-radius:1rem;padding:1rem 1.4rem;margin:1rem 0}
+#results p{margin:.5rem 0}
 </style>
-<main><small>CED &nbsp; / &nbsp; 0.2 &nbsp; · &nbsp; __COUNTS__</small><h1>Continuous Experience Design</h1><p>Follow an action, try a different route, or reset. This is a local simulation.</p>
-<section><label for="pick">Choose a flow</label><select id="pick"></select><article><small id="group"></small><div aria-live="polite"><h2 id="state" tabindex="-1"></h2><p id="path"></p></div><div id="choices"></div></article>
-<p id="rule"></p><p id="keep"></p><button id="reset">Reset flow</button></section>
-<section><small>Dependency example &nbsp; / &nbsp; Booking</small><h2>What still needs an answer?</h2><p>Each scenario starts from a booking awaiting approval. Change one fact to see what stays valid.</p><div id="scenarios"></div><div id="results" aria-live="polite"></div></section></main>
+<header><span>CED / 0.3 &nbsp; Continuous Experience Design</span><span>__COUNTS__</span></header>
+<main>
+<h1>Flow explorer</h1>
+<p>Switch layouts mid-task. Checks simulate evidence locally. No real operations run.</p>
+<div class="row">
+<label>Flow or recipe<select id="pick"></select></label>
+<label>Layout<select id="layout"><option value="guided">Guided</option><option value="workspace">Workspace</option><option value="review">Review</option></select></label>
+<button id="reset">Start over</button>
+</div>
+<p id="group"></p>
+<div id="panel"></div>
+<p id="path"></p>
+<article>
+<h2>What can we skip?</h2>
+<p>A customer has a quote and a temporary hold. Change their goal or correct a detail to see which questions still matter.</p>
+<div class="row">
+<label>Current goal<select id="goal"><option value="receipt">Reserve a session</option><option value="quote">See the price</option><option value="slot">Find a time</option></select></label>
+<label>Scenario<select id="scenario"><option value="same">Ready to review</option><option value="hold">Hold expired</option><option value="duration">New duration</option><option value="contact">Contact removed</option><option value="service">Choose another service</option></select></label>
+</div>
+<div id="results" aria-live="polite"></div>
+</article></main>
+<footer>Offline simulation · Sample data resets when you close this page.</footer>
 <script>
+'use strict';
 __ENGINE__
+;(()=>{
 const graphs=__GRAPHS__.graphs,spec=__SPEC__,el=id=>document.getElementById(id);
-let graph,historyIds;
-function button(parent,name,fn){const b=document.createElement('button');b.textContent=name;b.onclick=fn;el(parent).append(b);return b}
-graphs.forEach(g=>el('pick').add(new Option(g.id+'   '+g.title,g.id)));
-function reset(){graph=graphs.find(g=>g.id===el('pick').value);historyIds=[graph.entry];render()}
-function render(){
- const current=historyIds.at(-1),node=id=>graph.nodes.find(n=>n.id===id);
- el('group').textContent=graph.group+' / '+graph.example;
- el('state').textContent=node(current).label;
- el('path').textContent=historyIds.slice(-6).map(i=>node(i).label).join(' → ');
- el('choices').replaceChildren();
- for(const edge of graph.edges.filter(e=>e.from===current))button('choices',edge.requires?'Simulate proof · '+edge.requires:edge.event,()=>{
-   const demo={flow:graph.id,state:current,kind:edge.requires,verified:true};
-   historyIds.push(step(graph,current,edge.event,demo));render();el('state').focus()});
- if(node(current).terminal)el('choices').textContent='Evidence required · '+graph.proof[graph.nodes.filter(n=>n.terminal).findIndex(n=>n.id===current)];
- el('rule').textContent=graph.rule;el('keep').textContent='Preserve · '+graph.preserve.join(', ');
+let session,run=0,trail=[];
+const paint=panel(el('panel'),action=>{
+  if(action.operation!==String(run)) return;
+  const next=action.request
+    ?session.confirm({...action.request,verified:true,ref:'sample-'+run+'-'+action.turn})
+    :session.send(action);
+  trail.push(action.label??'Check result');
+  render(next,true);
+});
+function render(snapshot,focus=false){
+  paint(snapshot,{layout:el('layout').value,focus});
+  el('path').textContent=trail.slice(-5).join(' → ');
 }
-el('pick').onchange=reset;el('reset').onclick=reset;reset();
+function reset(){
+  const graph=graphs.find(g=>g.id===el('pick').value);
+  session=createExperience(graph,{operation:String(++run),scope:'demo',revision:'1'});
+  trail=[];
+  el('group').textContent=graph.group+' / '+graph.example;
+  render(session.view());
+}
+for(const graph of graphs) el('pick').add(new Option(graph.id+' · '+graph.title,graph.id));
+el('pick').value='09';
+el('pick').onchange=el('reset').onclick=reset;
+el('layout').onchange=()=>render(session.view());
+reset();
+
 const facts={},scope='sample';
-for(const k of order(spec))if(!['approval','receipt'].includes(k))facts[k]={verified:true,value:k,revision:k,scope,basedOn:Object.fromEntries(spec[k].needs.map(d=>[d,d]))};
-for(const [key,label] of Object.entries({same:'Ready to review',duration:'Change duration',contact:'Change contact',hold:'Hold expired',service:'Change service'})){
-const b=button('scenarios',label,()=>{
- for(const other of el('scenarios').children)other.setAttribute('aria-pressed',String(other===b));
- const data=key==='same'?facts:key==='hold'?{...facts,hold:{...facts.hold,expiresAt:1}}:invalidate(spec,facts,key);
- const result=plan(spec,data,scope);el('results').replaceChildren();
- for(const str of ['Next · '+result.next,'Reuse · '+result.reuse.join(', '),'Still needed · '+result.missing.join(', ')]){
- const p=document.createElement('p');p.textContent=str;el('results').append(p)
- }
-});if(key==='same')b.click();
+for(const k of order(spec)) if(!['approval','receipt'].includes(k))
+  facts[k]={verified:true,value:k,revision:k,scope,basedOn:Object.fromEntries(spec[k].needs.map(d=>[d,d]))};
+function replan(){
+  const key=el('scenario').value,goal=el('goal').value;
+  const data=key==='same'?facts:key==='hold'?{...facts,hold:{...facts.hold,expiresAt:1}}:
+    key==='duration'?{...facts,duration:{...facts.duration,value:90,revision:'new'}}:invalidate(spec,facts,key);
+  const result=planGoal(spec,data,{goal,scope});
+  const out=el('results');
+  out.replaceChildren();
+  function line(tag,text){const node=document.createElement(tag);node.textContent=text;out.append(node)}
+  line('strong',result.complete?'Goal met with current information':result.tasks[0].ask);
+  for(const task of result.tasks) line('p',task.owner+' · '+task.id+' · '+task.reason);
+  line('p','Reuse · '+(result.reuse.join(', ')||'none'));
+  if(result.missing.length) line('p','Still needed · '+result.missing.join(', '));
+  if(result.deferred.length) line('p','Outside this goal · '+result.deferred.join(', '));
 }
+el('goal').onchange=el('scenario').onchange=replan;
+replan();
+})();
 </script></html>

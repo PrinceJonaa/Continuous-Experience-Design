@@ -9,7 +9,10 @@ function emit(path,content) {
 const encode=value=>JSON.stringify(value).replaceAll('<','\\u003c');
 const html=read('tools/viewer.html.in')
   .replace('__COUNTS__',flows.length+' flows + '+recipes.length+' recipes')
-  .replace('__ENGINE__',()=>read('src/flow.mjs').replaceAll('export function','function'))
+  .replace('__CSS__',()=>read('styles/ced.css'))
+  .replace('__ENGINE__',()=>['flow','compose','experience','adapters']
+    .map(name=>read('src/'+name+'.mjs').replace(/^import .*$/gm,'').replaceAll('export function','function'))
+    .join('\n'))
   .replace('__GRAPHS__',()=>encode({graphs:all}))
   .replace('__SPEC__',()=>encode(JSON.parse(read('flows/booking.json'))));
 emit('index.html',html);
