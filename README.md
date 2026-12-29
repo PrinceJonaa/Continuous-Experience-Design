@@ -14,6 +14,8 @@ Try **Hold expired** in the explorer. Switch from **Reserve a session** to **See
 
 ## Try it
 
+[Open the live explorer](https://continuous-experience-design.pages.dev/) · [Replace a take](https://continuous-experience-design.pages.dev/#take) · [Review a proposal](https://continuous-experience-design.pages.dev/#director) · [Recover a checkout](https://continuous-experience-design.pages.dev/#store)
+
 Download the repository and open [index.html](index.html) locally. The explorer works offline. Pick a recipe, simulate a handoff or try the booking example. No live bookings, payments or publishing occur.
 
 For the CLI, use Node.js 20+ and npm. No package installation is required.
@@ -87,6 +89,6 @@ For a transition with a requires field, pass a fourth argument to step containin
 3. Edit tools/viewer.html.in for viewer changes. Run **npm run build** to refresh the offline viewer and Mermaid catalog, then **npm run check**. Commit the regenerated files with the sources.
 4. Check a normal route, a correction and a failed operation in your host app. A reachable graph alone cannot prove usability or business correctness.
 
-[GitHub validation](.github/workflows/validate.yml) is manual or explicitly called by another workflow in this repository. There are no push, pull request or scheduled triggers. Local checks are the default.
+[GitHub validation](.github/workflows/validate.yml) is manual or explicitly called by another workflow in this repository. The separate explorer workflow runs a short Chrome check when index.html changes on main. Cloudflare Pages publishes only index.html from main through its GitHub integration. Local checks remain the default for other changes.
 
 The v0.1 design notes and flow data are preserved under docs and flows. The v0.2 engine adds composition, evidence checks, generation and tooling. [MIT](LICENSE).

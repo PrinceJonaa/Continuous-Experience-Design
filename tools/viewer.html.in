@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try 30 interactive design flows for editing, booking, shopping and review. See which steps can be skipped when plans change.">
 <title>Flow explorer · Continuous Experience Design</title>
 <style>
 __CSS__
@@ -24,13 +25,24 @@ button:hover{filter:brightness(.94)}
 article{margin-top:2rem;padding-top:1rem;border-top:1px solid #bac1bb}
 #results{background:#e4ecdd;border-radius:1rem;padding:1rem 1.4rem;margin:1rem 0}
 #results p{margin:.5rem 0}
+a{color:inherit;text-underline-offset:.22em}
+nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}
+nav a{padding:.65rem .95rem;border-radius:2rem;text-decoration:none;border:1px solid #9ea9a2;font-size:.9rem;font-weight:600}
+nav a[aria-current],nav a:hover{background:#142c25;color:#bcf48e}
+#hint{max-width:66ch;min-height:3em}
+#panel{max-width:none;margin:0}
+#panel[data-ced=guided]> *{width:min(100%,36rem);margin:auto}
+#path{overflow-wrap:anywhere}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+@media(max-width:36rem){.row label:first-child{flex-basis:100%}body{padding-top:.4rem}header{gap:.4rem}nav a{font-size:.8rem;padding:.7rem}h1{margin-top:.6rem}}
 </style>
-<header><span>CED / 0.3 &nbsp; Continuous Experience Design</span><span>__COUNTS__</span></header>
+<header><span>CED / 0.3 &nbsp; Continuous Experience Design</span><a href="https://github.com/PrinceJonaa/Continuous-Experience-Design">View on GitHub ↗</a></header>
 <main>
 <h1>Flow explorer</h1>
-<p>Switch layouts mid-task. Checks simulate evidence locally. No real operations run.</p>
+<nav aria-label="Try a use case"><a href="#09">Studio booking</a><a href="#take">RhythmCut</a><a href="#director">AI Director</a><a href="#store">Artist store</a></nav>
+<p id="hint"></p>
 <div class="row">
-<label>Flow or recipe<select id="pick"></select></label>
+<label>__COUNTS__<select id="pick"></select></label>
 <label>Layout<select id="layout"><option value="guided">Guided</option><option value="workspace">Workspace</option><option value="review">Review</option></select></label>
 <button id="reset">Start over</button>
 </div>
@@ -46,12 +58,18 @@ article{margin-top:2rem;padding-top:1rem;border-top:1px solid #bac1bb}
 </div>
 <div id="results" aria-live="polite"></div>
 </article></main>
-<footer>Offline simulation · Sample data resets when you close this page.</footer>
+<footer><span>CED 0.3 · MIT</span><a href="https://github.com/PrinceJonaa/Continuous-Experience-Design/blob/main/docs/continuity.md">Use these flows in your app ↗</a></footer>
 <script>
 'use strict';
 __ENGINE__
 ;(()=>{
 const graphs=__GRAPHS__.graphs,spec=__SPEC__,el=id=>document.getElementById(id);
+const hints={
+  '09':'Pick a time, let the hold expire, then try again. See why confirming a slot still leaves you waiting for a reservation ID.',
+  take:'Replace a take while keeping the playhead in place. Try a failed coverage check and watch how the flow returns to the choice.',
+  director:'Follow a proposed edit through analysis and review. Reject a suggestion to see how the draft can be revised before approval.',
+  store:'Compare items and simulate a lost connection at checkout. Look up the original request before trying again.'
+};
 let session,run=0,trail=[];
 const paint=panel(el('panel'),action=>{
   if(action.operation!==String(run)) return;
@@ -69,14 +87,24 @@ function reset(){
   const graph=graphs.find(g=>g.id===el('pick').value);
   session=createExperience(graph,{operation:String(++run),scope:'demo',revision:'1'});
   trail=[];
-  el('group').textContent=graph.group+' / '+graph.example;
+  el('hint').textContent=hints[graph.id]??graph.rule;
+  for(const link of document.querySelectorAll('nav a')){
+    if(link.hash==='#'+graph.id) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  el('group').textContent='Simulation · '+graph.title+' · No live actions';
   render(session.view());
 }
 for(const graph of graphs) el('pick').add(new Option(graph.id+' · '+graph.title,graph.id));
-el('pick').value='09';
-el('pick').onchange=el('reset').onclick=reset;
+function fromLink(){
+  el('pick').value=graphs.find(g=>'#'+g.id===location.hash)?.id??'09';
+  reset();
+}
+window.addEventListener('hashchange',fromLink);
+el('pick').onchange=()=>{location.hash=el('pick').value};
+el('reset').onclick=reset;
 el('layout').onchange=()=>render(session.view());
-reset();
+fromLink();
 
 const facts={},scope='sample';
 for(const k of order(spec)) if(!['approval','receipt'].includes(k))
