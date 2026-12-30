@@ -1,4 +1,6 @@
 **Research snapshot · 71 SKILL.md files across 20 repositories, three Remotion reference files and two XState examples.** Links pin the inspected revision. This is a curated survey. Mirrors, unrelated roles and most packaging duplicates are excluded. No external skill was installed. Review licensing, data access and runtime requirements before importing third-party code.
+
+[Design research guide](design-evidence.md) · Studio exercises, controlled studies, accessibility standards, a thesis and funded research programs.
 ## How the evidence changes the design
 - **UX research** informs graphs 01–12. Trace the whole task and the service behind it before optimizing clicks. Treat interview reports and production telemetry as different evidence.
 - **UI systems** inform graphs 04, 13 and 17. Preserve layout landmarks. Give the changing control area a predictable home. Design empty, populated, loading, failed and restored states.
