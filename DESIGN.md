@@ -4,6 +4,12 @@
 
 This guide applies to a conversation, a physical control, a document, an editor or a service. The explorer’s appearance belongs to that example. Choose a visual language locally.
 
+## Choose the evidence for the move
+
+Use the [16 design principles and field tests](docs/design-evidence.md) to select a relevant comparison. For a hierarchy change, test what people notice first. For a shortcut, check what work moved to someone else. For an adaptive interface, measure how returning users recover after the change.
+
+Record which part comes from a studio exercise, standard, experiment or model. Name the local assumption that could break the transfer. A grant identifies a research direction. Report measured outcomes only after the comparison runs.
+
 ## Start with the work
 
 Observe one real attempt where possible. Record the goal in the participant’s terms, the setting, the tools already in use, who else contributes and what happens after the apparent finish. Include a correction or interruption. Where observation is unavailable, label the scenario as a hypothesis and say how to check it.
