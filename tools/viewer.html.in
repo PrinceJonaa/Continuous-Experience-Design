@@ -35,6 +35,12 @@ nav a[aria-current],nav a:hover{background:#142c25;color:#bcf48e}
 #path{overflow-wrap:anywhere}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 @media(max-width:36rem){.row label:first-child{flex-basis:100%}body{padding-top:.4rem}header{gap:.4rem}nav a{font-size:.8rem;padding:.7rem}h1{margin-top:.6rem}}
+#ledger{display:grid;grid-template-columns:minmax(10rem,1fr) 3fr;gap:.7rem 1rem;background:#e4ecdd;padding:1.4rem;border-radius:1rem}
+#ledger dt{font:600 .85rem/1.6 monospace;color:#42554d}
+#ledger dd{margin:0}
+:focus-visible{outline-color:#1e4bd3}
+#panel :focus-visible{outline-color:#bcf48e}
+@media(max-width:36rem){#ledger{grid-template-columns:1fr;gap:.2rem}#ledger dd{margin-bottom:.7rem}}
 </style>
 <header><span>CED / 0.3 &nbsp; Continuous Experience Design</span><a href="https://github.com/PrinceJonaa/Continuous-Experience-Design">View on GitHub ↗</a></header>
 <main>
@@ -57,7 +63,37 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 <label>Scenario<select id="scenario"><option value="same">Ready to review</option><option value="hold">Hold expired</option><option value="duration">New duration</option><option value="contact">Contact removed</option><option value="service">Choose another service</option></select></label>
 </div>
 <div id="results" aria-live="polite"></div>
-</article></main>
+</article>
+<article id="lab">
+<h2>What survives a canceled show?</h2>
+<p>Simulation · A venue offers rehearsal time after a band announces a show. The organizer spends two hours arranging access. Change the outcome and see what each person keeps.</p>
+<div class="row">
+<label>Performance<select id="show"><option>Canceled</option><option>Delivered</option></select></label>
+<label>Rehearsal<select id="practice"><option>Band repeats setup unaided</option><option>Engineer runs setup</option><option>Offer unused</option></select></label>
+<label>Follow-up<select id="invite"><option>No invitation</option><option>Another venue offers a date</option></select></label>
+</div>
+<dl aria-live="polite" aria-atomic="true" id="ledger"></dl>
+</article>
+<script>
+(()=>{
+ const get=id=>document.getElementById(id);
+ function update(){
+  const practice=get('practice').selectedIndex;
+  const rows=[
+   ['Delivery',get('show').selectedIndex?'The audience saw the set.':'The show did not take place.'],
+   ['Access',practice===2?'The room was offered but went unused.':'The offer became a working rehearsal.'],
+   ['Capability',['The band demonstrated independent setup in this room.','The engineer handled setup. The band’s independent skill is unknown.','No setup evidence from this offer.'][practice]],
+   ['Contribution','The organizer spent two hours arranging access.'+(practice===1?' The engineer also provided technical labor.':'')],
+   ['Next opportunity',get('invite').selectedIndex?'A second venue offered a date. Confirmation is still open.':'No further booking opportunity has been documented.']
+  ];
+  get('ledger').replaceChildren(...rows.flatMap(([key,value])=>[key,value].map((s,i)=>{
+   const node=document.createElement(i?'dd':'dt');node.textContent=s;return node;
+  })));
+ }
+ get('lab').addEventListener('change',update);update();
+})();
+</script>
+</main>
 <footer><span>CED 0.3 · MIT</span><a href="https://github.com/PrinceJonaa/Continuous-Experience-Design/blob/main/docs/continuity.md">Use these flows in your app ↗</a></footer>
 <script>
 'use strict';
