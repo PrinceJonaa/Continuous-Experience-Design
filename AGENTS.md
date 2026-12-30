@@ -6,4 +6,4 @@ Keep the engine independent of rendering, network calls and platform APIs. Keep 
 Never add private customer data, credentials or internal workspace links to fixtures.
 Regenerate index.html and docs/graphs.md with npm run build after source changes. Run npm run check locally. Avoid remote dispatch, reruns and polling unless explicitly requested.
 
-For interface work, read DESIGN.md and run its acceptance scenarios.
+For design and flow changes, read DESIGN.md. Before editing, identify the problem, source, dependencies, alternative and expected result. Record the rationale and tradeoff in the change description. Test the normal path, interruption and correction. Distinguish automated checks from observed user outcomes. Keep example styling local.
