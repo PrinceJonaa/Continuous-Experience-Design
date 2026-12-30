@@ -4,9 +4,13 @@
 
 CED v0.3 is a small JavaScript toolkit for composing task flows and deciding which questions can safely be skipped. One booking flow can drive a calendar, a chat or a staff console. The interface owns the presentation. Your application owns identity, consent and real-world operations.
 
-[Explore 24 flows and 6 recipes](docs/graphs.md) · [How to justify a design decision](DESIGN.md) · [Design principles](docs/principles.md) · [Implementation guide](docs/implementation.md) · [Research index](docs/sources.md)
+[Explore 24 flows and 6 recipes](docs/graphs.md) · [How to justify a design decision](DESIGN.md) · [16 design principles and experiments](docs/design-evidence.md) · [Design principles](docs/principles.md) · [Implementation guide](docs/implementation.md) · [Research index](docs/sources.md)
 
-## Before skipping a step\n\nIdentify the function of the step and where that function will be preserved. A quote can remain useful when a reservation expires. If the price depends on that reservation, the same shortcut becomes misleading. [Work through the decision](DESIGN.md).\n\n## New in 0.3
+## Before skipping a step
+
+Identify the function of the step and where that function will be preserved. A quote can remain useful when a reservation expires. If the price depends on that reservation, the same shortcut becomes misleading. [Work through the decision](DESIGN.md).
+
+## New in 0.3
 
 [Build a continuous experience](docs/continuity.md) with three layouts, a text adapter and interruptible motion. Switch layouts on the same task, change goals without losing reusable facts, and keep the result pending until matching evidence arrives.
 
