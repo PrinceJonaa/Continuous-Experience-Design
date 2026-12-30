@@ -4,7 +4,7 @@
 
 CED v0.3 is a small JavaScript toolkit for composing task flows and deciding which questions can safely be skipped. One booking flow can drive a calendar, a chat or a staff console. The interface owns the presentation. Your application owns identity, consent and real-world operations.
 
-[Explore 24 flows and 6 recipes](docs/graphs.md) · [Design principles](docs/principles.md) · [Implementation guide](docs/implementation.md) · [Research index](docs/sources.md)
+[Explore 24 flows and 6 recipes](docs/graphs.md) · [Interface system](DESIGN.md) · [Design principles](docs/principles.md) · [Implementation guide](docs/implementation.md) · [Research index](docs/sources.md)
 
 ## New in 0.3
 
