@@ -7,3 +7,5 @@ Never add private customer data, credentials or internal workspace links to fixt
 Regenerate index.html and docs/graphs.md with npm run build after source changes. Run npm run check locally. Avoid remote dispatch, reruns and polling unless explicitly requested.
 
 For design and flow changes, read DESIGN.md. Before editing, identify the problem, source, dependencies, alternative and expected result. Record the rationale and tradeoff in the change description. Test the normal path, interruption and correction. Distinguish automated checks from observed user outcomes. Keep example styling local.
+
+For a consequential design choice, consult docs/design-evidence.md. Cite the relevant evidence type, explain where the analogy could fail and specify a local comparison. Report untested predictions separately from results.
