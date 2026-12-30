@@ -1,4 +1,6 @@
 **Working design standard · v0.1 · 29 December 2026**
+
+[Design research guide](design-evidence.md) · Studio exercises, controlled studies, accessibility standards, a thesis and funded research programs.
 Born in RhythmCut. Intended for Intervised, SoundCraft, artist sites, internal tools and other products. A proposed design method, open to correction from real use.
 
 > **Design the information journey first.** What is already known? What decision is still needed? What must survive a change? What proves the person arrived?
